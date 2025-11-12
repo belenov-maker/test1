@@ -1,0 +1,38 @@
+# PostgreSQL Query Sniffer Configuration
+
+# Basic connection settings
+host: localhost
+port: 5432
+duration: 0  # 0 = run indefinitely, otherwise seconds
+outputDir: ./reports
+mode: NETWORK  # NETWORK, PROXY, or LOG
+networkInterface: any
+verbose: false
+
+# Query filtering
+queryFilter: null  # regex pattern to filter queries
+
+# Buffer and performance settings
+bufferSize: 10000
+reportInterval: 60  # seconds
+maxQueryLength: 10000
+enableMetrics: true
+
+# Database connection (for PROXY mode)
+database:
+  username: null
+  password: null
+  database: null
+  ssl: false
+
+# Proxy settings (for PROXY mode)
+proxy:
+  listenPort: 5433
+  targetHost: localhost
+  targetPort: 5432
+
+# Logging settings (for LOG mode)
+logging:
+  logFile: null  # path to PostgreSQL log file
+  logLevel: INFO
+  enableFileOutput: true
